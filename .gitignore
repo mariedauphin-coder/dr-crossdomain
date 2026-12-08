@@ -29,3 +29,6 @@ __pycache__/
 # --- Logs and temporary output ---
 *.log
 tmp/
+
+# --- Archives (e.g. update zips sent in chat) ---
+*.zip

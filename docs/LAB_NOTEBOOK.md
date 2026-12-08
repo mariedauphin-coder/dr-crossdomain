@@ -74,3 +74,22 @@ in `results/env_dell.json` (Python 3.14.4, torch 2.15.0+cpu, torchvision
 - PyTorch uses 10 threads by default on this CPU. The brief fixes the
   latency benchmark at 4 threads, so the benchmark script (step 9) must set
   the thread count explicitly.
+
+---
+
+## 2026-12-08: Step 1, first push and OS record
+
+**OS.** After the `os_release` field was added, `results/env_dell.json`
+records the Dell's OS as Ubuntu 26.04.1 LTS, not Ubuntu 24.04 as written in
+the project brief. The paper will state the OS from `results/env_dell.json`.
+
+**Mistake 1: old files pushed.** The first commit was pushed before the
+updated files (from the environment-fix entry above) were copied in.
+*Fix:* a second commit with the updated files. History was not rewritten.
+
+**Mistake 2: an update zip was committed.** The update zip was unzipped
+inside the repo folder, and `git add .` committed the zip itself
+(`dr-crossdomain-step1-update.zip`). It holds only four project text files,
+no data and no secrets, so it stays in the history.
+*Fix:* removed it from the repo with `git rm`, and added `*.zip` to
+`.gitignore` so archives cannot be committed by accident again.
