@@ -1,4 +1,5 @@
-# Packages for the Dell Inspiron (Ubuntu 24.04, Python 3.12, CPU only).
+# Packages for the Dell Inspiron (system Python 3.14, CPU only).
+# Create the venv with /usr/bin/python3, NOT Anaconda's python (see REPRODUCE.md).
 # Used for: data checks, preprocessing, evaluation, CPU benchmark, figures.
 #
 # Install with:   pip install -r requirements-cpu.txt

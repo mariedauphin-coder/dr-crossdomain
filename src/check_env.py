@@ -35,6 +35,21 @@ def cpu_name() -> str:
     return platform.processor() or "unknown"
 
 
+def os_release() -> str:
+    """Read the distribution name, e.g. "Ubuntu 26.04 LTS", from /etc/os-release.
+
+    platform.platform() only gives the kernel version, which does not say
+    which Ubuntu release is installed.
+    """
+    try:
+        for line in Path("/etc/os-release").read_text().splitlines():
+            if line.startswith("PRETTY_NAME="):
+                return line.split("=", 1)[1].strip().strip('"')
+    except OSError:
+        pass
+    return "unknown"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--out", default="results/env_dell.json",
@@ -59,6 +74,7 @@ def main() -> None:
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "python": sys.version.split()[0],
         "os": platform.platform(),
+        "os_release": os_release(),
         "cpu": cpu_name(),
         "torch_threads": torch.get_num_threads(),
         "cuda_available": torch.cuda.is_available(),

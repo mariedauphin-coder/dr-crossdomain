@@ -41,3 +41,36 @@ points back to the old one.
 - Head type (regression or ordinal) over grades 0 to 4: to be chosen,
   explained and recorded in step 5.
 - APTOS competition data-use rules: to be read and recorded in step 2.
+
+---
+
+## 2026-12-08: Step 1, building the Dell environment (problems and fixes)
+
+**Problem 1: wrong Python inside the venv.** The first venv was created
+while Anaconda's `(base)` environment was active, so `python3` was
+Anaconda's Python 3.11. `pip install -r requirements-cpu.txt` then failed:
+numpy 2.5.5 requires Python 3.12 or newer.
+*Fix:* `conda deactivate`, delete the venv, recreate it with the system
+interpreter by full path: `/usr/bin/python3 -m venv .venv`.
+
+**Problem 2 (correction to the step 1 entry above).** The step 1 entry says
+the pins were resolved for Python 3.12, "the default on Ubuntu 24.04". That
+assumption was wrong for this machine: `/usr/bin/python3.12` does not exist,
+and apt shows the system Python is 3.14. The pinned versions were kept,
+because every pinned package publishes a Python 3.14 build; this was checked
+before installing, and the install below confirms it.
+
+**Result.** With the system Python the install succeeded and
+`python -m src.check_env` ran with `forward_pass_ok: true`. All versions are
+in `results/env_dell.json` (Python 3.14.4, torch 2.15.0+cpu, torchvision
+0.29.2+cpu, CPU 13th Gen Intel Core i5-1334U, no CUDA).
+
+**Open points found in this run**
+- The record shows kernel Linux 7.0.0-44, which is newer than Ubuntu 24.04
+  ships, and Python 3.14 is not the 24.04 default. The project brief says
+  Ubuntu 24.04. `src/check_env.py` now also records the distribution name
+  (`os_release`) so the paper states the true OS; the environment record
+  is regenerated after this change.
+- PyTorch uses 10 threads by default on this CPU. The brief fixes the
+  latency benchmark at 4 threads, so the benchmark script (step 9) must set
+  the thread count explicitly.
