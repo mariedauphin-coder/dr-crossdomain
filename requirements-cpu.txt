@@ -1,0 +1,22 @@
+# Packages for the Dell Inspiron (Ubuntu 24.04, Python 3.12, CPU only).
+# Used for: data checks, preprocessing, evaluation, CPU benchmark, figures.
+#
+# Install with:   pip install -r requirements-cpu.txt
+#
+# The next line adds PyTorch's CPU-only download server. With it, pip picks
+# the small "+cpu" build of torch instead of the multi-gigabyte CUDA build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Versions are pinned (==) so the environment can be rebuilt exactly.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+opencv-python-headless==5.1.0.95   # border crop and resize
+scikit-learn==1.9.1                # QWK, AUC, stratified split
+imagehash==4.3.2                   # perceptual hash for duplicate detection
+matplotlib==3.11.2                 # figures
+pyyaml==6.0.4                      # config files
+tqdm==4.70.1                       # progress bars
+kaggle==2.2.5                      # APTOS download (step 2)

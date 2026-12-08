@@ -1,0 +1,31 @@
+# --- Data and model files: never committed (see project brief) ---
+data/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# --- Secrets: never committed ---
+kaggle.json
+.env
+*.key
+
+# --- Python environments and caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# --- Logs and temporary output ---
+*.log
+tmp/

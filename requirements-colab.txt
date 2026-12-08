@@ -1,0 +1,17 @@
+# Packages for Google Colab (GPU training).
+#
+# torch and torchvision are deliberately NOT listed: Colab ships a CUDA build
+# that matches its GPU driver, and reinstalling torch there often breaks it.
+# The other packages are left unpinned for the same reason (Colab already has
+# most of them, so pip will just say "already satisfied").
+#
+# To keep runs traceable anyway, the training script will write the exact
+# versions of torch, torchvision and numpy into every result.json.
+pillow
+opencv-python-headless
+scikit-learn
+imagehash
+matplotlib
+pandas
+pyyaml
+tqdm

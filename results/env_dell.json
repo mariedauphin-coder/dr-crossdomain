@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-08T09:26:34+00:00",
+  "python": "3.14.4",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-1334U",
+  "torch_threads": 10,
+  "cuda_available": false,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "opencv": "5.1.0",
+    "scikit-learn": "1.9.1",
+    "imagehash": "4.3.2",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "tqdm": "4.70.1"
+  },
+  "forward_pass_ok": true
+}
